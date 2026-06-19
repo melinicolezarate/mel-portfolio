@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melina — Video Editor & Creative Strategist</title>
+  <script>
+    (function () {
+      var theme = localStorage.getItem('theme');
+      document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root,
+    [data-theme="dark"] {
+      /* Brand palette */
+      --black: #000000;
+      --brand: #E85002;
+      --brand-dark: #C10801;
+      --brand-light: #F16001;
+      --brand-warm: #D9C3AB;
+      --gray-light: #A7A7A7;
+      --gray-mid: #646464;
+      --gray-dark: #333333;
+      --white-brand: #F9F9F9;
+      --lima: #DDFF00;
+
+      /* blue → alias de brand (compatibilidad) */
+      --blue: var(--brand);
+
+      --bg: #000000;
+      --text: #F9F9F9;
+      --text-dim: rgba(249, 249, 249, 0.62);
+      --text-faint: rgba(249, 249, 249, 0.08);
+      --brand-glow: rgba(232, 80, 2, 0.55);
+      --brand-subtle: rgba(232, 80, 2, 0.18);
+      --lima-glow: rgba(221, 255, 0, 0.38);
+      --warm-glow: rgba(217, 195, 171, 0.15);
+      --glass-bg: rgba(232, 80, 2, 0.06);
+      --glass-border: rgba(249, 249, 249, 0.12);
+      --glass-border-hover: rgba(221, 255, 0, 0.4);
+      --nav-bg: rgba(0, 0, 0, 0.65);
+      --nav-scroll-border: rgba(249, 249, 249, 0.08);
+      --slot-bg: #333333;
+      --placeholder-bg: linear-gradient(135deg, #000000 0%, #333333 55%, rgba(232, 80, 2, 0.18) 100%);
+      --modal-bg: rgba(0, 0, 0, 0.92);
+      --overlay-bg: rgba(0, 0, 0, 0.4);
+      --badge-bg: rgba(0, 0, 0, 0.65);
+      --metrics-bg: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+      --card-bg: rgba(51, 51, 51, 0.4);
+      --avatar-bg: rgba(232, 80, 2, 0.14);
+      --project-hover-border: rgba(232, 80, 2, 0.45);
+      --play-btn-bg: rgba(232, 80, 2, 0.22);
+      --play-btn-border: rgba(232, 80, 2, 0.45);
+      --btn-glass-hover: rgba(221, 255, 0, 0.08);
+      --shadow-brand: rgba(232, 80, 2, 0.28);
+      --shadow-lima: rgba(221, 255, 0, 0.16);
+      --blue-glow: var(--brand-glow);
+      --blue-subtle: var(--brand-subtle);
+      --shadow-blue: var(--shadow-brand);
+      --noise-opacity: 0.38;
+      --toggle-bg: rgba(232, 80, 2, 0.1);
+      --toggle-hover: rgba(221, 255, 0, 0.12);
+
+      /* aliases */
+      --off-black: var(--bg);
+      --white: var(--text);
+      --white-dim: var(--text-dim);
+      --white-faint: var(--text-faint);
+    }
+
+    [data-theme="light"] {
+      --bg: #F9F9F9;
+      --text: #000000;
+      --text-dim: #646464;
+      --text-faint: rgba(0, 0, 0, 0.06);
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(232, 80, 2, 0.12);
+      --glass-border-hover: rgba(232, 80, 2, 0.45);
+      --nav-bg: rgba(249, 249, 249, 0.82);
+      --nav-scroll-border: rgba(0, 0, 0, 0.08);
+      --slot-bg: #D9C3AB;
+      --placeholder-bg: linear-gradient(135deg, #F9F9F9 0%, #D9C3AB 45%, rgba(232, 80, 2, 0.12) 100%);
+      --modal-bg: rgba(249, 249, 249, 0.97);
+      --overlay-bg: rgba(255, 255, 255, 0.4);
+      --badge-bg: rgba(255, 255, 255, 0.94);
+      --metrics-bg: linear-gradient(transparent, rgba(255, 255, 255, 0.95));
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --avatar-bg: rgba(232, 80, 2, 0.1);
+      --project-hover-border: rgba(232, 80, 2, 0.3);
+      --play-btn-bg: rgba(232, 80, 2, 0.14);
+      --play-btn-border: rgba(232, 80, 2, 0.32);
+      --btn-glass-hover: rgba(232, 80, 2, 0.09);
+      --brand-glow: rgba(232, 80, 2, 0.22);
+      --brand-subtle: rgba(232, 80, 2, 0.1);
+      --lima-glow: rgba(221, 255, 0, 0.55);
+      --warm-glow: rgba(217, 195, 171, 0.35);
+      --shadow-brand: rgba(232, 80, 2, 0.12);
+      --shadow-lima: rgba(221, 255, 0, 0.3);
+      --blue-glow: var(--brand-glow);
+      --blue-subtle: var(--brand-subtle);
+      --shadow-blue: var(--shadow-brand);
+      --noise-opacity: 0.1;
+      --toggle-bg: rgba(232, 80, 2, 0.08);
+      --toggle-hover: rgba(221, 255, 0, 0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--noise-opacity);
+    }
+
+    /* ─── AMBIENT GLOWS ─── */
+    .glow-brand {
+      position: fixed;
+      width: 720px; height: 720px;
+      background: radial-gradient(circle, var(--brand-glow) 0%, transparent 68%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      top: -220px; left: -220px;
+      animation: floatBrand 12s ease-in-out infinite;
+      filter: blur(40px);
+    }
+    .glow-lima {
+      position: fixed;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, var(--lima-glow) 0%, transparent 68%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      bottom: 8%; right: -120px;
+      animation: floatLima 15s ease-in-out infinite;
+      filter: blur(36px);
+    }
+    .glow-warm {
+      position: fixed;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, var(--warm-glow) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      top: 40%; left: 45%;
+      animation: floatLima 18s ease-in-out infinite reverse;
+      filter: blur(48px);
+    }
+
+    @keyframes floatBrand {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(60px, 80px); }
+    }
+    @keyframes floatLima {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-50px, -60px); }
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--nav-bg);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--toggle-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover {
+      border-color: var(--glass-border-hover);
+      background: var(--toggle-hover);
+      transform: translateY(-1px);
+    }
+    .theme-icon { display: none; }
+    [data-theme="dark"] .theme-icon-sun { display: block; }
+    [data-theme="light"] .theme-icon-moon { display: block; }
+
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--lima); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--white-dim);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--lima); }
+
+    .nav-cta {
+      background: var(--lima);
+      color: #000;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px var(--lima-glow);
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-intro {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-intro .section-title {
+      margin-bottom: 0;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 48px 80px;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-bottom: 32px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--lima);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--lima);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero-name {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero-name .accent { color: var(--lima); }
+    .hero-name .brand { color: var(--brand); }
+
+    .hero-role {
+      font-size: clamp(16px, 2.5vw, 22px);
+      font-weight: 300;
+      color: var(--white-dim);
+      max-width: 520px;
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-role strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--lima);
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      padding: 14px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--lima-glow);
+    }
+
+    .btn-glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      color: var(--white);
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      padding: 14px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-glass:hover {
+      border-color: var(--glass-border-hover);
+      background: var(--btn-glass-hover);
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      padding: 100px 48px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) 1fr minmax(220px, 280px);
+      gap: 48px;
+      align-items: start;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .about-photo-wrap {
+      position: relative;
+    }
+    .about-photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      background: linear-gradient(135deg, var(--brand), var(--lima));
+      border-radius: 28px;
+      opacity: 0.45;
+      filter: blur(28px);
+      z-index: 0;
+    }
+    .about-photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 24px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 64px var(--shadow-brand);
+    }
+
+    .about-content {
+      padding-top: 8px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .about-text {
+      color: var(--white-dim);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-social {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white-dim);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .social-link:hover { color: var(--lima); }
+    .social-icon {
+      width: 36px; height: 36px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s;
+    }
+    .social-link:hover .social-icon {
+      border-color: var(--lima);
+    }
+
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      border-radius: 20px;
+      padding: 28px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .stat-card:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateX(6px);
+    }
+    .stat-num {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--lima);
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--white-dim);
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .ig-profiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 24px 0 8px;
+    }
+
+    .ig-profile-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--white);
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      min-width: 220px;
+    }
+    .ig-profile-card:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px var(--shadow-blue);
+    }
+
+    .ig-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--avatar-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ig-avatar-icon {
+      font-size: 22px;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    .ig-profile-info { min-width: 0; }
+    .ig-handle {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .ig-meta {
+      font-size: 12px;
+      color: var(--white-dim);
+    }
+    .ig-visit {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--lima);
+    }
+
+    .video-slot.has-preview .video-placeholder { display: none; }
+    .video-slot-thumb {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-slot iframe {
+      width: 100%; height: 100%;
+      border: none;
+      pointer-events: none;
+    }
+
+    /* ─── WORK ─── */
+    #work {
+      padding: 100px 48px;
+    }
+
+    .work-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .project-block {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      border-radius: 24px;
+      padding: 36px;
+      transition: border-color 0.3s;
+    }
+    .project-block:hover {
+      border-color: var(--project-hover-border);
+    }
+
+    .project-header {
+      margin-bottom: 32px;
+    }
+
+    .project-accounts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .account-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white-faint);
+      border: 1px solid var(--glass-border);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--white-dim);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .account-link:hover {
+      border-color: var(--lima);
+      color: var(--lima);
+    }
+
+    .video-group {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .video-group-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+    }
+
+    .video-row {
+      display: grid;
+      gap: 16px;
+    }
+    .video-row.vertical {
+      grid-template-columns: repeat(3, minmax(0, 180px));
+    }
+    .video-row.vertical.four-cols {
+      grid-template-columns: repeat(4, minmax(0, 180px));
+    }
+    .video-row.horizontal {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .video-slot {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slot-bg);
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .video-slot:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px var(--shadow-blue);
+    }
+    .video-slot.vertical { aspect-ratio: 9/16; }
+    .video-slot.horizontal { aspect-ratio: 16/9; }
+
+    .video-slot video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--placeholder-bg);
+      color: var(--white-dim);
+      padding: 16px;
+      text-align: center;
+    }
+    .video-placeholder-icon {
+      width: 44px; height: 44px;
+      border: 1.5px solid var(--glass-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .video-placeholder-label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    .video-slot-badge {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: var(--badge-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      border-radius: 100px;
+      padding: 4px 10px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+    }
+
+    .video-slot-metrics {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 12px;
+      background: var(--metrics-bg);
+      display: flex;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--white);
+    }
+    .video-slot-metrics span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .video-slot-metrics strong { color: var(--lima); }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--overlay-bg);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .video-slot:hover .play-overlay { opacity: 1; }
+    .play-btn {
+      width: 48px; height: 48px;
+      background: var(--play-btn-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--play-btn-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .work-cta {
+      text-align: center;
+      padding: 48px 24px;
+      border: 1px dashed var(--glass-border);
+      border-radius: 24px;
+      margin-top: 16px;
+    }
+    .work-cta p {
+      color: var(--white-dim);
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+    .work-client {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-light);
+      margin-bottom: 6px;
+    }
+    .work-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .work-desc {
+      font-size: 13px;
+      color: var(--white-dim);
+      line-height: 1.6;
+    }
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .tag {
+      background: var(--white-faint);
+      border: 1px solid var(--glass-border);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: var(--white-dim);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── CLIENTS ─── */
+    #clients {
+      padding: 80px 48px;
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .clients-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .clients-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .client-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 20px 32px;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.2s;
+      min-width: 160px;
+    }
+    .client-card:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateY(-3px);
+    }
+    .client-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .client-context {
+      font-size: 11px;
+      color: var(--white-dim);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      padding: 120px 48px;
+    }
+
+    .contact-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-title {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+    .contact-title .accent { color: var(--lima); }
+
+    .contact-sub {
+      color: var(--white-dim);
+      font-size: 16px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    .contact-cards {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 20px 28px;
+      text-decoration: none;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-card:hover {
+      border-color: var(--lima);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px var(--shadow-lima);
+    }
+    .contact-card-icon { font-size: 20px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 32px 48px;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--white-dim);
+    }
+
+    /* ─── MODAL DE VIDEO ─── */
+    .video-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--modal-bg);
+      backdrop-filter: blur(20px);
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+    .video-modal.active { display: flex; }
+    .modal-inner {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16/9;
+    }
+    .modal-inner.is-vertical,
+    .modal-inner.is-instagram {
+      max-width: 420px;
+      aspect-ratio: 9/16;
+    }
+    .modal-inner video, .modal-inner iframe {
+      width: 100%; height: 100%;
+      border-radius: 16px;
+      border: none;
+      object-fit: contain;
+      background: #000;
+    }
+    .modal-close {
+      position: absolute;
+      top: -48px; right: 0;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--white);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s;
+    }
+    .modal-close:hover { border-color: var(--lima); }
+
+    /* ─── ANIMACIONES ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 10px 16px; font-size: 12px; }
+      .theme-toggle { width: 38px; height: 38px; font-size: 16px; }
+      #hero, #about, #work, #clients, #contact { padding-left: 24px; padding-right: 24px; }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .about-photo-wrap { max-width: 280px; margin: 0 auto; width: 100%; }
+      .project-block { padding: 24px; }
+      .video-row.vertical,
+      .video-row.vertical.four-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .video-row.horizontal { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient glows -->
+  <div class="glow-brand"></div>
+  <div class="glow-lima"></div>
+  <div class="glow-warm"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">Melina<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">Sobre mí</a></li>
+      <li><a href="#work">Trabajos</a></li>
+      <li><a href="#clients">Clientes</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo claro">
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
+      <a href="#contact" class="nav-cta">Trabajemos juntos</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">Disponible para nuevos proyectos</div>
+      <h1 class="hero-name">
+        Melina — <span class="accent">Video editor</span> & creative<span class="brand">.</span>
+      </h1>
+      <p class="hero-role">
+        Ayudo a <strong>marcas personales</strong> a crecer a través de video con estrategia, 
+        narrativa y edición que convierte.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-primary">Ver trabajos</a>
+        <a href="#contact" class="btn-glass">Escribime</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-container">
+      <div class="section-intro reveal">
+        <p class="section-eyebrow">Sobre mí</p>
+        <h2 class="section-title">Video editor & creative strategist</h2>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-photo-wrap">
+          <img src="images/melina.png" alt="Melina — Video editor & creative strategist" class="about-photo" loading="lazy" />
+        </div>
+        <div class="about-content">
+          <p class="about-text">
+            Soy Melina, editora de video y estratega creativa basada en Córdoba, Argentina. 
+            Me especializo en marcas personales que quieren crecer en redes sociales con contenido 
+            que no solo se ve bien — sino que comunica, conecta y convierte.
+          </p>
+          <p class="about-text">
+            Mi herramienta principal es CapCut. Actualmente expandiendo skills en Premiere y DaVinci.
+            No solo edito: pienso la narrativa desde adentro.
+          </p>
+          <div class="about-social">
+            <a href="https://www.instagram.com/melizarate_/" target="_blank" rel="noopener" class="social-link">
+              <div class="social-icon">📸</div>
+              @melizarate_ — Instagram
+            </a>
+            <a href="mailto:melinicolezarate@gmail.com" class="social-link">
+              <div class="social-icon">✉️</div>
+              melinicolezarate@gmail.com
+            </a>
+            <a href="https://wa.me/5493513723093" target="_blank" rel="noopener" class="social-link">
+              <div class="social-icon">💬</div>
+              WhatsApp directo
+            </a>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">+300</div>
+            <div class="stat-label">Emprendimientos y marcas personales trabajadas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">+1.000</div>
+            <div class="stat-label">Videos editados</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Foco en crecimiento de marca</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="section-container">
+    <div class="work-header reveal">
+      <p class="section-eyebrow">Trabajos</p>
+      <h2 class="section-title">Proyectos recientes</h2>
+    </div>
+
+    <div class="projects-list">
+
+      <!-- JUAN BUSICO -->
+      <article class="project-block reveal">
+        <header class="project-header">
+          <p class="work-client">Juan Busico</p>
+          <h3 class="work-title">Contenido educativo en multi cuenta</h3>
+          <p class="work-desc">
+            Edición para @juanbusicoclips, su cuenta personal @juanbusico y su canal de YouTube.
+            Videos con narrativa clara para posicionamiento de autoridad y alcance orgánico.
+          </p>
+          <div class="ig-profiles">
+            <a href="https://www.instagram.com/juanbusico/" target="_blank" rel="noopener" class="ig-profile-card">
+              <div class="ig-avatar" aria-hidden="true"><span class="ig-avatar-icon">📸</span></div>
+              <div class="ig-profile-info">
+                <div class="ig-handle">@juanbusico</div>
+                <div class="ig-meta">Cuenta personal</div>
+                <span class="ig-visit">Ver perfil →</span>
+              </div>
+            </a>
+            <a href="https://www.instagram.com/juanbusicoclips/" target="_blank" rel="noopener" class="ig-profile-card">
+              <div class="ig-avatar" aria-hidden="true"><span class="ig-avatar-icon">📸</span></div>
+              <div class="ig-profile-info">
+                <div class="ig-handle">@juanbusicoclips</div>
+                <div class="ig-meta">Clips & reels</div>
+                <span class="ig-visit">Ver perfil →</span>
+              </div>
+            </a>
+          </div>
+          <div class="project-accounts">
+            <a href="https://www.youtube.com/playlist?list=PL0-GrFWe1osKCfUlcetvQuKQR4vDC0eO3" target="_blank" rel="noopener" class="account-link">▶ YouTube</a>
+          </div>
+          <div class="work-tags">
+            <span class="tag">Multi cuenta</span>
+            <span class="tag">Educativo</span>
+            <span class="tag">YouTube</span>
+          </div>
+        </header>
+        <div class="video-group">
+          <span class="video-group-label">2 videos horizontales · YouTube</span>
+          <div class="video-row horizontal">
+            <div class="video-slot horizontal" data-video="" data-link="https://www.youtube.com/watch?v=asUWT96XpZA&list=PL0-GrFWe1osKCfUlcetvQuKQR4vDC0eO3&index=3" data-platform="youtube">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">YouTube 1</span>
+              </div>
+              <span class="video-slot-badge">YouTube</span>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+            <div class="video-slot horizontal" data-video="" data-link="https://www.youtube.com/watch?v=HjTilYSFpaM&list=PL0-GrFWe1osKCfUlcetvQuKQR4vDC0eO3&index=1" data-platform="youtube">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">YouTube 2</span>
+              </div>
+              <span class="video-slot-badge">YouTube</span>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+          </div>
+          <span class="video-group-label">3 videos verticales · Instagram</span>
+          <div class="video-row vertical">
+            <div class="video-slot vertical" data-video="" data-link="https://www.instagram.com/p/DSn5Nx7kl5g/" data-platform="instagram">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Reel 1</span>
+              </div>
+              <span class="video-slot-badge">IG</span>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+            <div class="video-slot vertical" data-video="" data-link="https://www.instagram.com/p/DSvscg8ktKT/" data-platform="instagram">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Reel 2</span>
+              </div>
+              <span class="video-slot-badge">IG</span>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+            <div class="video-slot vertical" data-video="" data-link="https://www.instagram.com/p/DRniraLDwNo/" data-platform="instagram">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Reel 3</span>
+              </div>
+              <span class="video-slot-badge">IG</span>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PRACTIGRAM -->
+      <article class="project-block reveal">
+        <header class="project-header">
+          <p class="work-client">Practigram - Joaco Cámara</p>
+          <h3 class="work-title">Edición de contenidos para alumnos del programa</h3>
+          <p class="work-desc">
+            Edito los reels y piezas de video de los alumnos de Practigram: contenido educativo
+            y de marca personal orientado a emprendedores digitales, con foco en retención y claridad narrativa.
+          </p>
+          <div class="work-tags">
+            <span class="tag">Reels</span>
+            <span class="tag">Practigram</span>
+            <span class="tag">CapCut</span>
+          </div>
+        </header>
+        <div class="video-group">
+          <span class="video-group-label">3 videos verticales</span>
+          <div class="video-row vertical">
+            <div class="video-slot vertical" data-video="images/practigram-1.mp4" data-link="" data-platform="reel">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Reel 1</span>
+              </div>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+            <div class="video-slot vertical" data-video="images/practigram-2.mp4" data-link="" data-platform="reel">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Reel 2</span>
+              </div>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+            <div class="video-slot vertical" data-video="images/practigram-3.mp4" data-link="" data-platform="reel">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Reel 3</span>
+              </div>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MATI SAVID -->
+      <article class="project-block reveal">
+        <header class="project-header">
+          <p class="work-client">matias savid</p>
+          <h3 class="work-title">Contenido para marca personal para diferentes redes y formatos</h3>
+          <p class="work-desc">
+            Edición de piezas verticales y horizontales adaptadas a cada plataforma — Instagram, YouTube
+            y más — con foco en retención, narrativa y alcance orgánico.
+          </p>
+          <div class="work-tags">
+            <span class="tag">Reels</span>
+            <span class="tag">Orgánico</span>
+            <span class="tag">YouTube</span>
+          </div>
+        </header>
+        <div class="video-group">
+          <span class="video-group-label">1 video horizontal</span>
+          <div class="video-row horizontal" style="grid-template-columns: 1fr;">
+            <div class="video-slot horizontal" data-video="" data-link="https://youtu.be/Vvsfic1alb4?si=-gFITk-GLthHU4Qn" data-platform="youtube">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">YouTube</span>
+              </div>
+              <span class="video-slot-badge">YouTube</span>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+          </div>
+          <span class="video-group-label">4 reels verticales</span>
+          <div class="video-row vertical four-cols">
+            <div class="video-slot vertical" data-video="images/matias-savid-reel-1.mp4" data-link="" data-platform="reel">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Reel 1</span>
+              </div>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+            <div class="video-slot vertical" data-video="images/matias-savid-reel-2.mp4" data-link="" data-platform="reel">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Reel 2</span>
+              </div>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+            <div class="video-slot vertical" data-video="images/matias-savid-reel-3.mp4" data-link="" data-platform="reel">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Reel 3</span>
+              </div>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+            <div class="video-slot vertical" data-video="images/matias-savid-reel-4.mp4" data-link="" data-platform="reel">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Reel 4</span>
+              </div>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LUDMI RUEDA -->
+      <article class="project-block reveal">
+        <header class="project-header">
+          <p class="work-client">Ludmi Rueda</p>
+          <h3 class="work-title">Anuncios para el lanzamiento #YoPuedoOrganizarme</h3>
+          <p class="work-desc">
+            Guionización y edición de videos de anuncios para el lanzamiento de su programa
+            #YoPuedoOrganizarme — piezas pensadas para captar atención, comunicar valor y convertir.
+          </p>
+          <div class="ig-profiles">
+            <a href="https://www.instagram.com/ludmiarueda/" target="_blank" rel="noopener" class="ig-profile-card">
+              <div class="ig-avatar" aria-hidden="true"><span class="ig-avatar-icon">📸</span></div>
+              <div class="ig-profile-info">
+                <div class="ig-handle">@ludmiarueda</div>
+                <div class="ig-meta">Organización & productividad</div>
+                <span class="ig-visit">Ver perfil →</span>
+              </div>
+            </a>
+          </div>
+          <div class="work-tags">
+            <span class="tag">Guionización</span>
+            <span class="tag">Anuncios</span>
+            <span class="tag">Lanzamiento</span>
+          </div>
+        </header>
+        <div class="video-group">
+          <span class="video-group-label">1 VSL · horizontal</span>
+          <div class="video-row horizontal" style="grid-template-columns: 1fr;">
+            <div class="video-slot horizontal" data-video="images/ludmi-vsl.mp4" data-link="" data-platform="vsl">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">VSL</span>
+              </div>
+              <span class="video-slot-badge">VSL</span>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+          </div>
+          <span class="video-group-label">2 anuncios · verticales</span>
+          <div class="video-row vertical">
+            <div class="video-slot vertical" data-video="images/ludmi-anuncio-1.mp4" data-link="" data-platform="reel">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Anuncio 1</span>
+              </div>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+            <div class="video-slot vertical" data-video="images/ludmi-anuncio-2.mp4" data-link="" data-platform="reel">
+              <div class="video-placeholder">
+                <div class="video-placeholder-icon">▶</div>
+                <span class="video-placeholder-label">Anuncio 2</span>
+              </div>
+              <div class="play-overlay"><div class="play-btn">▶</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="work-cta reveal">
+        <p>¿Querés que tu marca sea la próxima en esta lista?</p>
+        <a href="#contact" class="btn-primary">Trabajemos juntos</a>
+      </div>
+
+    </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="clients">
+    <div class="clients-header reveal">
+      <p class="section-eyebrow">Marcas con las que trabajé</p>
+      <h2 class="section-title">Clientes</h2>
+    </div>
+    <div class="clients-grid reveal">
+      <div class="client-card">
+        <div class="client-name">Juan Busico</div>
+        <div class="client-context">Multi cuenta · IG & YouTube</div>
+      </div>
+      <div class="client-card">
+        <div class="client-name">Practigram - Joaco Cámara</div>
+        <div class="client-context">Multi D · Contenidos de alumnos</div>
+      </div>
+      <div class="client-card">
+        <div class="client-name">matias savid</div>
+        <div class="client-context">Marca personal</div>
+      </div>
+      <div class="client-card">
+        <div class="client-name">Ludmi Rueda</div>
+        <div class="client-context">#YoPuedoOrganizarme</div>
+      </div>
+      <div class="client-card">
+        <div class="client-name">Tu marca</div>
+        <div class="client-context">¿La próxima? 👋</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner reveal">
+      <p class="section-eyebrow">Contacto</p>
+      <h2 class="contact-title">
+        ¿Querés hacer crecer<br>tu <span class="accent">marca personal</span>?
+      </h2>
+      <p class="contact-sub">
+        No solo edito video — pienso estrategia, narrativa y creatividad 
+        para que tu contenido realmente funcione. Escribime y hablamos.
+      </p>
+      <div class="contact-cards">
+        <a href="https://www.instagram.com/melizarate_/" target="_blank" rel="noopener" class="contact-card">
+          <span class="contact-card-icon">📸</span>
+          Instagram
+        </a>
+        <a href="mailto:melinicolezarate@gmail.com" class="contact-card">
+          <span class="contact-card-icon">✉️</span>
+          Email
+        </a>
+        <a href="https://wa.me/5493513723093" target="_blank" rel="noopener" class="contact-card">
+          <span class="contact-card-icon">💬</span>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Melina — Video Editor & Creative Strategist</span>
+    <span>Hecho con intención. Córdoba, AR 🇦🇷</span>
+  </footer>
+
+  <!-- VIDEO MODAL -->
+  <div class="video-modal" id="videoModal">
+    <div class="modal-inner" id="modalInner">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <video id="modalVideo" controls playsinline style="display:none"></video>
+      <iframe id="modalIframe" style="display:none" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    // ─── REVEAL ON SCROLL ───
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ─── VIDEO SLOTS ───
+    // Para cada slot podés usar:
+    //   data-video="videos/archivo.mp4"  → reproduce en modal
+    //   data-link="https://..."          → abre Instagram / YouTube (si no hay video)
+    //   data-views="125K" data-likes="8.2K" → muestra métricas en el placeholder
+
+    function getYouTubeEmbed(url) {
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?/]+)/);
+      return match ? `https://www.youtube.com/embed/${match[1]}?autoplay=1` : null;
+    }
+
+    function getYouTubeId(url) {
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?/]+)/);
+      return match ? match[1] : null;
+    }
+
+    function getInstagramEmbed(url) {
+      const match = url.match(/instagram\.com\/(?:p|reel)\/([^/?]+)/);
+      return match ? `https://www.instagram.com/p/${match[1]}/embed/` : null;
+    }
+
+    function loadSlotPreview(slot) {
+      const link = slot.dataset.link;
+      const platform = slot.dataset.platform;
+      if (!link || slot.dataset.video) return;
+
+      if (platform === 'youtube') {
+        const id = getYouTubeId(link);
+        if (!id) return;
+        const img = document.createElement('img');
+        img.className = 'video-slot-thumb';
+        img.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+        img.alt = 'Preview YouTube';
+        img.loading = 'lazy';
+        slot.insertBefore(img, slot.firstChild);
+        slot.classList.add('has-preview');
+        return;
+      }
+
+      if (platform === 'instagram') {
+        const embedUrl = getInstagramEmbed(link);
+        if (!embedUrl) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = embedUrl;
+        iframe.loading = 'lazy';
+        iframe.setAttribute('scrolling', 'no');
+        iframe.setAttribute('allowtransparency', 'true');
+        slot.insertBefore(iframe, slot.firstChild);
+        slot.classList.add('has-preview');
+      }
+    }
+
+    function renderSlotMetrics(slot) {
+      const views = slot.dataset.views;
+      const likes = slot.dataset.likes;
+      if (!views && !likes) return;
+
+      let metrics = slot.querySelector('.video-slot-metrics');
+      if (!metrics) {
+        metrics = document.createElement('div');
+        metrics.className = 'video-slot-metrics';
+        slot.appendChild(metrics);
+      }
+      metrics.innerHTML = [
+        views ? `<span>👁 <strong>${views}</strong> views</span>` : '',
+        likes ? `<span>♥ <strong>${likes}</strong> likes</span>` : ''
+      ].join('');
+    }
+
+    function initVideoSlots() {
+      document.querySelectorAll('.video-slot').forEach(slot => {
+        const src = slot.dataset.video;
+        if (src) {
+          const video = document.createElement('video');
+          video.src = src;
+          video.muted = true;
+          video.loop = true;
+          video.playsInline = true;
+          slot.insertBefore(video, slot.firstChild);
+          slot.classList.add('has-preview');
+        }
+        renderSlotMetrics(slot);
+        loadSlotPreview(slot);
+
+        slot.addEventListener('click', () => {
+          const videoSrc = slot.dataset.video;
+          const link = slot.dataset.link;
+          const platform = slot.dataset.platform;
+
+          if (videoSrc) {
+            openModalVideo(videoSrc, slot.classList.contains('vertical'));
+            return;
+          }
+
+          if (link) {
+            if (platform === 'youtube' && getYouTubeEmbed(link)) {
+              openModalEmbed(getYouTubeEmbed(link), false);
+              return;
+            }
+            if (platform === 'instagram' && getInstagramEmbed(link)) {
+              openModalEmbed(getInstagramEmbed(link), true);
+              return;
+            }
+            window.open(link, '_blank', 'noopener');
+            return;
+          }
+
+          if (slot.dataset.views || slot.dataset.likes) return;
+        });
+      });
+    }
+
+    function openModalVideo(src, isVertical) {
+      const modal = document.getElementById('videoModal');
+      const inner = document.getElementById('modalInner');
+      const video = document.getElementById('modalVideo');
+      const iframe = document.getElementById('modalIframe');
+
+      iframe.style.display = 'none';
+      iframe.src = '';
+      inner.classList.remove('is-instagram');
+      inner.classList.toggle('is-vertical', isVertical);
+      video.src = src;
+      video.style.display = 'block';
+      modal.classList.add('active');
+      video.play();
+    }
+
+    function openModalEmbed(embedUrl, isInstagram) {
+      const modal = document.getElementById('videoModal');
+      const inner = document.getElementById('modalInner');
+      const video = document.getElementById('modalVideo');
+      const iframe = document.getElementById('modalIframe');
+
+      video.pause();
+      video.style.display = 'none';
+      video.src = '';
+      inner.classList.toggle('is-vertical', isInstagram);
+      inner.classList.toggle('is-instagram', isInstagram);
+      iframe.src = embedUrl;
+      iframe.style.display = 'block';
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('videoModal');
+      const inner = document.getElementById('modalInner');
+      const video = document.getElementById('modalVideo');
+      const iframe = document.getElementById('modalIframe');
+
+      video.pause();
+      video.src = '';
+      video.style.display = 'none';
+      iframe.src = '';
+      iframe.style.display = 'none';
+      inner.classList.remove('is-vertical', 'is-instagram');
+      modal.classList.remove('active');
+    }
+
+    document.getElementById('videoModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    initVideoSlots();
+
+    // ─── THEME TOGGLE ───
+    const themeToggle = document.getElementById('themeToggle');
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      themeToggle.setAttribute(
+        'aria-label',
+        theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+      );
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+    });
+
+    setTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+
+    // ─── NAV ACTIVE STATE ───
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.style.borderBottomColor = window.scrollY > 20
+        ? 'var(--nav-scroll-border)'
+        : 'transparent';
+    });
+  </script>
+</body>
+</html>
